@@ -429,7 +429,7 @@ function globeSlide(el, c) {
   el.innerHTML = `<p class="h md rise center" style="position:absolute;top:calc(env(safe-area-inset-top) + 70px);left:24px;right:24px">But you kept coming back to one.</p>
     <div style="position:relative;width:${size}px;height:${size}px;margin:40px auto 0">
       <canvas width="${size * 2}" height="${size * 2}" style="width:${size}px;height:${size}px;position:absolute;inset:0;transition:opacity .8s;border-radius:50%"></canvas>
-      <div id="cap" class="chip" style="position:absolute;left:50%;bottom:-8px;translate:-50% 0;opacity:0;transition:opacity .4s;background:var(--cream);color:var(--midnight);white-space:nowrap"></div>
+      <div id="cap" class="chip" style="position:absolute;left:50%;bottom:-8px;translate:-50% 0;opacity:0;transition:opacity .4s;background:var(--cream);color:var(--midnight);width:max-content;max-width:min(92vw,340px);text-align:center;justify-content:center"></div>
       <div id="map" style="position:absolute;inset:-20px;opacity:0;transition:opacity .8s"></div>
     </div>`;
   const cv = $('canvas', el), g = cv.getContext('2d'), cap = $('#cap', el), mapEl = $('#map', el);
@@ -452,8 +452,8 @@ function globeSlide(el, c) {
   const DUB = [-6.26, 53.35], CHI = [-87.63, 41.89];
   const keys = [
     { t: 0, at: [100, 10], k: 1, say: '' },
-    { t: 2.4, at: DUB, k: 1.25, say: 'Dublin. You even dated internationally.' },
-    { t: 3.8, at: DUB, k: 1.25, say: 'Dublin. You even dated internationally.' },
+    { t: 2.4, at: DUB, k: 1.25, say: 'With a quick pit stop in Dublin. You even dated internationally.' },
+    { t: 3.8, at: DUB, k: 1.25, say: 'With a quick pit stop in Dublin. You even dated internationally.' },
     { t: 5.4, at: CHI, k: 1.35, say: 'North America' },
     { t: 6.2, at: CHI, k: 3, say: 'Chicago' },
     { t: 7.2, at: CHI, k: 14, say: 'River North' }
