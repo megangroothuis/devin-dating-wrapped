@@ -578,7 +578,6 @@ S(6, 'afterdark', el => {
         <ellipse cx="168" cy="200" rx="26" ry="16" fill="#fff6ee" opacity=".22"/>
       </g>
     </svg>
-    <p class="small center rise" style="--d:1.8s">Alas, poor Yorick. He had a great profile.</p>
     <style>@keyframes yorick{from{transform:rotate(-8deg)}to{transform:rotate(6deg) translateY(-6px)}}</style>`;
 }, { hint: 2600 });
 
