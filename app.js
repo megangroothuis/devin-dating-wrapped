@@ -925,7 +925,7 @@ S(9, 'afterdark', (el, c) => {
       <div class="rise" style="--d:.3s"><p class="small" style="margin:0">2025</p><p class="num md" style="opacity:.45">7</p></div>
       <svg class="pop" style="--d:1s;margin-bottom:24px" width="44" height="24" viewBox="0 0 44 24"><path d="M2 12h36m-10-10 10 10-10 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
       <div class="rise" style="--d:1.2s"><p class="small" style="margin:0">2026</p><p class="num md" style="color:var(--heart);text-shadow:var(--glow-heart)">9</p></div></div>
-    <p class="lead rise" style="--d:2s">exits. You're getting better at the exit.</p>`;
+    <p class="lead rise" style="--d:2s">men you ended things with. You're getting better at it.</p>`;
 }, { hint: 2800 });
 
 S(9, 'afterdark', el => { el.innerHTML = `<p class="h">${words('You called the shots this year.', .2, .1)}</p>`; });
@@ -977,7 +977,7 @@ S(10, 'afterdark', (el, c) => {
 }, { hint: 5400 });
 
 S(10, 'heat', el => {
-  const st = [['31', 'dates'], ['18', 'men'], ['3', 'Matts'], ['5', 'Kerryman nights'], ['1', 'kiss'], ['9', 'exits']];
+  const st = [['31', 'dates'], ['18', 'men'], ['3', 'Matts'], ['5', 'Kerryman nights'], ['1', 'kiss'], ['9', 'dumped by you']];
   el.innerHTML = `<p class="eyebrow rise">Your year on one card</p><p class="h md rise" style="--d:.1s">Devin's Dating Wrapped 2026</p>
     <div class="summary">${st.map(([n, l], i) => `<div style="--d:${(.6 + i * .4).toFixed(1)}s"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
 }, { hint: 3400 });
@@ -990,7 +990,7 @@ S(10, 'lake', el => {
     rain: '<path d="M11 22h17a6 6 0 0 0 0-12 8 8 0 0 0-15 2 5 5 0 0 0-2 10z" fill="#fff6ee" opacity=".85"/><g stroke="#41b6e6" stroke-width="3" stroke-linecap="round"><path d="M14 28l-2 5M21 28l-2 5M28 28l-2 5"/></g>',
     wind: '<g stroke="#fff6ee" stroke-width="3" fill="none" stroke-linecap="round"><path d="M4 15h20a5 5 0 1 0-5-5M4 22h28a5 5 0 1 1-5 5M4 29h14"/></g>'
   };
-  const rows = [['sun', 'Top venue', 'Kerryman, obviously. They\'ve started pouring your drink when you walk in.'], ['cloud', 'Most likely name', 'Matt. The supply is endless.'], ['bolt', 'Day of the week', 'Tuesday. Some things are sacred.'], ['rain', 'Exit forecast', 'Scattered endings, mostly by you. Light ghosting in the late summer.'], ['wind', 'Midwest outlook', 'Continued white bread across the region, with a slight chance of rye.']];
+  const rows = [['sun', 'Top venue', 'Kerryman, obviously. They\'ve started pouring your drink when you walk in.'], ['cloud', 'Most likely name', 'Matt. The supply is endless.'], ['bolt', 'Day of the week', 'Tuesday. Some things are sacred.'], ['rain', 'Breakup forecast', 'Scattered endings, mostly by you. Light ghosting in the late summer.'], ['wind', 'Midwest outlook', 'Continued white bread across the region, with a slight chance of rye.']];
   el.innerHTML = `<p class="eyebrow rise">Your 2027 forecast</p><p class="h md rise" style="--d:.1s">Chicago, IL · 2027</p>
     <div class="fc">${rows.map(([i, t, s], k) => `<div class="row" style="--d:${(.6 + k * .55).toFixed(2)}s"><svg viewBox="0 0 40 40" width="40" height="40">${ic[i]}</svg><div><b>${t}</b><span>${s}</span></div></div>`).join('')}</div>`;
 }, { hint: 4200 });
@@ -1021,7 +1021,7 @@ async function shareCard(msg) {
   g.font = '800 120px "Bricolage Grotesque", sans-serif';
   ["Devin's", 'Dating', 'Wrapped'].forEach((t, i) => g.fillText(t, 90, 350 + i * 112));
   g.fillStyle = '#ff2d6f'; g.fillText('2026', 90, 686);
-  const st = [['31', 'dates'], ['18', 'men'], ['3', 'Matts'], ['5', 'Kerryman nights'], ['1', 'kiss'], ['9', 'exits']];
+  const st = [['31', 'dates'], ['18', 'men'], ['3', 'Matts'], ['5', 'Kerryman nights'], ['1', 'kiss'], ['9', 'dumped by you']];
   st.forEach(([n, l], i) => {
     const x = 90 + (i % 2) * 460, y = 900 + Math.floor(i / 2) * 260;
     g.fillStyle = '#fff6ee'; g.font = '800 150px "Bricolage Grotesque", sans-serif'; g.fillText(n, x, y + 120);
