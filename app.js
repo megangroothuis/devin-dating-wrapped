@@ -265,8 +265,8 @@ S(2, 'pink', (el, c) => {
 S(2, 'heat', (el, c) => {
   const ms = [M.matt1, M.matt2, M.matt3];
   el.innerHTML = `<p class="h xl rise">Matt.</p><p class="unit rise" style="--d:.3s">Three of them.</p>
-    <div style="position:relative;height:calc(var(--u)*230);margin-top:calc(var(--u)*18)">${ms.map((m, i) =>
-      `<div class="drop" style="--d:${(.6 + i * .25).toFixed(2)}s;position:absolute;width:42%;aspect-ratio:3/4;left:${[0, 29, 58][i]}%;top:${[16, 0, 22][i]}px;transform:rotate(${[-8, 2, 9][i]}deg)">${face(m, { attr: 'style="width:100%;height:100%"', sub: m.from })}</div>`).join('')}</div>
+    <div style="position:relative;height:calc(var(--u)*235);margin-top:calc(var(--u)*18)">${ms.map((m, i) =>
+      `<div class="drop" style="--d:${(.6 + i * .25).toFixed(2)}s;position:absolute;width:calc(var(--u)*138);height:calc(var(--u)*184);left:calc(var(--u)*${[0, 100, 200][i]});top:calc(var(--u)*${[16, 0, 22][i]});transform:rotate(${[-8, 2, 9][i]}deg)">${face(m, { attr: 'style="width:100%;height:100%"', sub: m.from })}</div>`).join('')}</div>
     <p class="lead rise" style="--d:2s">At this point Matt isn't a name, it's a subscription.</p>`;
 }, { hint: 2600 });
 
@@ -578,10 +578,10 @@ S(5, 'pink', (el, c) => {
     <div class="reel"><div id="r">${reel.map(d => `<div>${d}</div>`).join('')}</div></div>
     <p class="h md rise" style="--d:3.6s;margin-top:calc(var(--u)*22)">Tuesday is your Friday.</p>`;
   countUp(c, $('#n', el), 7, { dur: 900 });
-  const r = $('#r', el), rowH = $('.reel', el).clientHeight;
-  const target = (reel.length - 1) * rowH;
-  if (REDUCED) r.style.transform = `translateY(-${target}px)`;
-  else r.animate([{ transform: 'translateY(0)' }, { transform: `translateY(-${target}px)` }], { duration: 2600, delay: 700, easing: 'cubic-bezier(.15,.6,.2,1.04)', fill: 'forwards' });
+  const r = $('#r', el);
+  const target = `translateY(calc(var(--u) * ${-90 * (reel.length - 1)}))`;
+  if (REDUCED) r.style.transform = target;
+  else r.animate([{ transform: 'translateY(0)' }, { transform: target }], { duration: 2600, delay: 700, easing: 'cubic-bezier(.15,.6,.2,1.04)', fill: 'forwards' });
   c.t(() => { const last = r.lastElementChild; last.style.color = 'var(--heart)'; burstAt($('.reel', el), el); }, 3300);
 }, { hint: 4200 });
 
@@ -975,7 +975,7 @@ S(10, 'afterdark', (el, c) => {
 }, { hint: 5400 });
 
 S(10, 'heat', el => {
-  const st = [['31', 'dates'], ['18', 'men'], ['3', 'Matts'], ['5', 'Kerryman nights'], ['1', 'kiss'], ['9', 'dumped by you']];
+  const st = [['31', 'dates'], ['18', 'men'], ['3', 'Matts'], ['5', 'Kerryman nights'], ['1', 'first-date kiss'], ['9', 'dumped by you']];
   el.innerHTML = `<p class="eyebrow rise">Your year on one card</p><p class="h md rise" style="--d:.1s">Devin's Dating Wrapped 2026</p>
     <div class="summary">${st.map(([n, l], i) => `<div style="--d:${(.6 + i * .4).toFixed(1)}s"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
 }, { hint: 3400 });
@@ -1019,7 +1019,7 @@ async function shareCard(msg) {
   g.font = '800 120px "Bricolage Grotesque", sans-serif';
   ["Devin's", 'Dating', 'Wrapped'].forEach((t, i) => g.fillText(t, 90, 350 + i * 112));
   g.fillStyle = '#ff2d6f'; g.fillText('2026', 90, 686);
-  const st = [['31', 'dates'], ['18', 'men'], ['3', 'Matts'], ['5', 'Kerryman nights'], ['1', 'kiss'], ['9', 'dumped by you']];
+  const st = [['31', 'dates'], ['18', 'men'], ['3', 'Matts'], ['5', 'Kerryman nights'], ['1', 'first-date kiss'], ['9', 'dumped by you']];
   st.forEach(([n, l], i) => {
     const x = 90 + (i % 2) * 460, y = 900 + Math.floor(i / 2) * 260;
     g.fillStyle = '#fff6ee'; g.font = '800 150px "Bricolage Grotesque", sans-serif'; g.fillText(n, x, y + 120);

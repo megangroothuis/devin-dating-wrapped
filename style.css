@@ -11,7 +11,7 @@ html, body { background: #0b0a0f; margin: 0; height: 100%; }
   --ease: cubic-bezier(.2,.8,.2,1);
   --spring: cubic-bezier(.34,1.56,.64,1);
   --w: min(100vw, 480px);
-  --u: calc(min(var(--w), 100dvh * .5) / 390);
+  --u: calc(min(var(--w), 100svh * .5) / 390);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body { font-family: var(--font-sans); color: var(--ink); overflow: hidden; overscroll-behavior: none; -webkit-font-smoothing: antialiased; }
@@ -184,7 +184,7 @@ body.p-afterdark .o4, body.p-afterdark .o5 { opacity: .35; }
 @keyframes slam { from { opacity: 0; transform: scale(2.6) rotate(-14deg); } }
 
 .reel { height: calc(var(--u) * 90); overflow: hidden; border-radius: var(--r-md); background: var(--track); margin-top: calc(var(--u) * 24); position: relative; -webkit-mask: linear-gradient(transparent, #000 25%, #000 75%, transparent); mask: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
-.reel div { font: 800 calc(var(--u) * 60)/calc(var(--u) * 90) var(--font-display); text-align: center; letter-spacing: -.03em; }
+.reel div { height: calc(var(--u) * 90); font: 800 calc(var(--u) * 60)/calc(var(--u) * 90) var(--font-display); text-align: center; letter-spacing: -.03em; }
 
 .ticker { overflow: hidden; white-space: nowrap; margin: calc(var(--u) * 26) calc(var(--u) * -26) 0; padding: 12px 0; background: var(--midnight); color: var(--lime); font: 800 calc(var(--u) * 22)/1 var(--font-display); }
 .ticker div { display: inline-block; animation: tick 14s linear infinite; }
