@@ -888,7 +888,7 @@ S(9, 'afterdark', (el, c) => {
       <div id="m3" class="rise" style="--d:.3s;aspect-ratio:3/4">${face(M.matt3, { attr: 'style="width:100%;height:100%"', sub: 'Ghosted' })}</div>
       <div id="ev" style="aspect-ratio:3/4;position:relative;opacity:0">${face(M.evan, { attr: 'style="width:100%;height:100%"', sub: 'Also ghosted' })}</div></div>
     <div style="text-align:center;margin-top:calc(var(--u)*24)"><span class="stamp red slam" style="--d:3.4s;font-size:calc(var(--u)*20);line-height:1.15;max-width:90%">“he's ghosting me, that rat bastard.”</span></div>
-    <p class="small center rise" style="--d:4s;margin-top:14px">You, in your own sheet, 8/30</p>`;
+    <p class="small center rise" style="--d:4s;margin-top:14px">Your words, not mine.</p>`;
   const m3 = $('#m3', el), ev = $('#ev', el);
   if (REDUCED) { ev.style.opacity = 1; m3.style.opacity = .2; return; }
   c.t(() => m3.animate([{ opacity: 1, filter: 'blur(0)', transform: 'none' }, { opacity: .15, filter: 'blur(14px)', transform: 'translateX(-30px) scale(.92)' }], { duration: 1200, fill: 'forwards' }), 1100);
@@ -905,7 +905,7 @@ S(9, 'afterdark', (el, c) => {
     ['God that was humbling.', 'Tanner'],
     ['Has never eaten peanut butter, and believes seed oils are bad for you?????', 'Connor'],
   ];
-  el.innerHTML = `<p class="eyebrow rise">You also left some notes along the way.</p><div id="pile" style="position:relative;flex:1;margin-top:10px"></div>`;
+  el.innerHTML = `<p class="eyebrow rise">You left some more notable zingers along the way.</p><div id="pile" style="position:relative;flex:1;margin-top:10px"></div>`;
   const pile = $('#pile', el);
   q.forEach(([t, who], i) => c.t(() => {
     const b = document.createElement('div');
@@ -916,11 +916,7 @@ S(9, 'afterdark', (el, c) => {
     b.innerHTML = `<b>On ${who}'s card</b>${t}`;
     pile.appendChild(b);
   }, 500 + i * 1100));
-  c.t(() => {
-    $$('.bubble', pile).forEach((b, i) => b.animate([{ transform: b.style.transform + ' scale(1)', opacity: 1 }, { transform: 'scale(1.25)', opacity: 0, filter: 'blur(8px)' }], { duration: 400, delay: i * 40, fill: 'forwards' }));
-    burst(el, W() / 2, el.clientHeight / 2, 30);
-    c.done(500);
-  }, 500 + q.length * 1100 + 1400);
+  c.t(() => c.done(0), 500 + q.length * 1100 + 600);
 }, { auto: true });
 
 S(9, 'afterdark', (el, c) => {
