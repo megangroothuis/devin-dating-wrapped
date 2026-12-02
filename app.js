@@ -785,7 +785,7 @@ S(8, 'pink', (el, c) => {
         <div class="rise" style="--d:.3s;aspect-ratio:3/4;position:relative">${face(a, { attr: 'style="width:100%;height:100%"' })}<span class="chip" style="position:absolute;top:10px;left:10px;background:var(--lime);color:var(--midnight);font:800 calc(var(--u)*22)/1 var(--font-display)">${a.r}</span></div>
         <div class="bcard rise" style="--d:.45s;aspect-ratio:3/4;position:relative">${face(b, { attr: 'style="width:100%;height:100%"' })}<span class="chip bscore" style="position:absolute;top:10px;left:10px;background:var(--cream);color:var(--midnight);font:800 calc(var(--u)*22)/1 var(--font-display);min-width:2.4em;justify-content:center">?</span></div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:calc(var(--u)*16)" data-ui id="hl"><button class="opt rise" style="--d:.6s;justify-content:center" data-a="higher">▲ Higher</button><button class="opt rise" style="--d:.7s;justify-content:center" data-a="lower">▼ Lower</button></div>
+      <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:calc(var(--u)*16)" data-ui id="hl"><button class="opt rise" style="--d:.6s;justify-content:center" data-a="higher">▲ Higher</button><button class="opt rise" style="--d:.7s;justify-content:center" data-a="lower">▼ Lower</button></div>
       <p class="lead center" id="out" style="min-height:1.4em"></p>`;
     $('#hl', el).addEventListener('click', e => {
       const btn = e.target.closest('button'); if (!btn || btn.dataset.done) return;
