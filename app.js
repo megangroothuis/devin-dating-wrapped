@@ -990,7 +990,7 @@ S(10, 'lake', el => {
     rain: '<path d="M11 22h17a6 6 0 0 0 0-12 8 8 0 0 0-15 2 5 5 0 0 0-2 10z" fill="#fff6ee" opacity=".85"/><g stroke="#41b6e6" stroke-width="3" stroke-linecap="round"><path d="M14 28l-2 5M21 28l-2 5M28 28l-2 5"/></g>',
     wind: '<g stroke="#fff6ee" stroke-width="3" fill="none" stroke-linecap="round"><path d="M4 15h20a5 5 0 1 0-5-5M4 22h28a5 5 0 1 1-5 5M4 29h14"/></g>'
   };
-  const rows = [['sun', 'Top venue', 'Kerryman, obviously. They\'ve started pouring your drink when you walk in.'], ['cloud', 'Most likely name', 'Matt. The supply is endless.'], ['bolt', 'Day of the week', 'Tuesday. Some things are sacred.'], ['rain', 'Breakup forecast', 'Scattered endings, mostly by you. Light ghosting in the late summer.'], ['wind', 'Midwest outlook', 'Continued white bread across the region, with a slight chance of rye.']];
+  const rows = [['sun', 'Top venue', 'Kerryman, obviously. They\'ve started pouring your drink when you walk in.'], ['cloud', 'Most likely name', 'Matt. The supply is endless.'], ['bolt', 'Day of the week', 'Tuesday. Some things are sacred.'], ['sun', 'Breakup forecast', "We have one ray of sunshine we're all rooting for."], ['wind', 'Midwest outlook', 'Continued white bread across the region, with a slight chance of rye.']];
   el.innerHTML = `<p class="eyebrow rise">Your 2027 forecast</p><p class="h md rise" style="--d:.1s">Chicago, IL · 2027</p>
     <div class="fc">${rows.map(([i, t, s], k) => `<div class="row" style="--d:${(.6 + k * .55).toFixed(2)}s"><svg viewBox="0 0 40 40" width="40" height="40">${ic[i]}</svg><div><b>${t}</b><span>${s}</span></div></div>`).join('')}</div>`;
 }, { hint: 4200 });
