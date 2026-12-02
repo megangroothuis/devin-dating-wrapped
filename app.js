@@ -669,11 +669,8 @@ S(6, 'afterdark', (el, c) => {
 }, { hint: 3800 });
 
 S(6, 'pink', el => {
-  const paw = `<svg viewBox="0 0 40 40" width="34" height="34"><g fill="currentColor"><ellipse cx="20" cy="27" rx="9" ry="8"/><circle cx="9" cy="16" r="4.5"/><circle cx="16" cy="9" r="4.5"/><circle cx="24" cy="9" r="4.5"/><circle cx="31" cy="16" r="4.5"/></g></svg>`;
-  el.innerHTML = `<p class="h">${words('So, maybe let Petco take it from here.', .2, .11)}</p>
-    <div style="position:relative;height:120px;margin-top:calc(var(--u)*30)">${Array.from({ length: 7 }, (_, i) =>
-      `<span class="pop" style="--d:${(1.2 + i * .22).toFixed(2)}s;position:absolute;left:${4 + i * 13}%;top:${i % 2 ? 50 : 10}px;transform:rotate(80deg)">${paw}</span>`).join('')}</div>`;
-}, { hint: 3000 });
+  el.innerHTML = `<p class="h">${words('So, maybe let the gals take it from here.', .2, .11)}</p>`;
+});
 
 S(6, 'lake', el => { el.innerHTML = `<p class="h md">${words('Wherever you found them, you certainly had a type.', .2, .09)}</p><p class="h md mt" style="color:var(--cream)">${words('Several, actually.', 1.4, .14)}</p>`; });
 
