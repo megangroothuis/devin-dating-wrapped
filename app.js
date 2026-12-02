@@ -656,25 +656,46 @@ S(6, 'lake', el => { el.innerHTML = `<p class="h md">${words('Wherever you found
    ACT 7 — YOUR TASTE
    ================================================================= */
 S(7, 'afterdark', (el, c) => {
-  const genres = ['Midwest White Bread', 'Checks the S&P Between Drinks', 'Why Would I Deceive You', 'Only Child Energy', 'Golf Dude', 'Shy Until Drink Two'];
-  const cols = ['#ff2d6f', '#7a3cff', '#41b6e6', '#c6f432', '#ff8a1f', '#ff9bd2'];
-  const seg = 100 / genres.length;
+  const top3 = ['Midwest White Bread', 'Checks the S&P Between Drinks', 'Why Would I Deceive You'];
+  const decoys = ['Only Child Energy', 'Golf Dude', 'Shy Until Drink Two', 'Talks About Work', 'Afraid of Cheese', 'Skinny Jeans', 'Rice Cooker Guy', 'Chronic Complainer', 'Lives in Ireland', 'Zyn at the Table'];
+  const cols = ['#ff2d6f', '#c6f432', '#41b6e6'];
+  const all = [...decoys.slice(0, 4), top3[0], ...decoys.slice(4, 7), top3[1], ...decoys.slice(7), top3[2]];
   el.innerHTML = `<p class="eyebrow rise">Let's talk about your taste in men.</p>
-    <div style="position:relative;width:min(64vw,250px);aspect-ratio:1;margin:calc(var(--u)*10) auto 0">
-      <div id="wh" style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(${cols.map((cl, i) => `${cl} ${i * seg}% ${(i + 1) * seg}%`).join(',')});box-shadow:0 0 60px rgba(122,60,255,.5)"></div>
-      <div style="position:absolute;inset:38%;border-radius:50%;background:var(--midnight)"></div>
-      <svg viewBox="0 0 20 20" width="26" style="position:absolute;top:-14px;left:50%;translate:-50% 0"><path d="M10 18 L3 3 H17Z" fill="#fff6ee"/></svg>
-    </div>
-    <p class="h md" id="t" style="opacity:0;transition:opacity .5s;margin-top:calc(var(--u)*18)">Your top genres</p>
-    <div id="list" style="display:grid;gap:8px;margin-top:10px"></div>`;
-  const wh = $('#wh', el);
-  const total = 360 * 5 + 30;
-  if (!REDUCED) wh.animate([{ transform: 'rotate(0)' }, { transform: `rotate(${total}deg)` }], { duration: 3200, easing: 'cubic-bezier(.12,.6,.15,1)', fill: 'forwards' });
+    <div id="cloud" style="position:relative;height:calc(var(--u)*250);margin-top:calc(var(--u)*6)"></div>
+    <p class="h md" id="t" style="opacity:0;transition:opacity .5s">Your top genres</p>
+    <div id="list" style="display:grid;gap:8px;margin-top:10px">${top3.map((g, i) => `<div class="row" style="opacity:0;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r-md);background:var(--track)"><b style="font:800 calc(var(--u)*30)/1 var(--font-display);color:${cols[i]}">${i + 1}</b><span style="font:800 calc(var(--u)*18)/1.1 var(--font-display)">${g}</span></div>`).join('')}</div>`;
+  const cloud = $('#cloud', el), cw = cloud.clientWidth, ch = cloud.clientHeight;
+  const pills = all.map((g, i) => {
+    const p = document.createElement('span');
+    p.className = 'chip';
+    p.textContent = g;
+    const y = (i / all.length) * (ch - 30) + rnd(-4, 4);
+    p.style.cssText = `position:absolute;left:0;top:${y}px;white-space:nowrap;font-weight:700;background:rgba(255,246,238,.12);`;
+    cloud.appendChild(p);
+    p.style.left = rnd(0, Math.max(0, cw - p.offsetWidth)) + 'px';
+    if (!REDUCED) {
+      p.animate([{ opacity: 0, filter: 'blur(14px)', transform: 'scale(.6)' }, { opacity: 1, filter: 'blur(0)', transform: 'scale(1)' }], { duration: 700, delay: i * 90, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'backwards' });
+      const a = p.animate([{ transform: 'translate(0,0)', filter: 'blur(0)' }, { transform: `translate(${rnd(-30, 30)}px, ${rnd(-14, 14)}px)`, filter: `blur(${rnd(0, 3).toFixed(1)}px)` }], { duration: rnd(1600, 2600), delay: 700 + i * 90, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' });
+      p._float = a;
+    }
+    return p;
+  });
+  const rows = $$('#list .row', el);
+  const pluck = (i) => {
+    const g = top3[i], p = pills[all.indexOf(g)], row = rows[i];
+    if (p._float) p._float.cancel();
+    const a = p.getBoundingClientRect(), b = row.getBoundingClientRect();
+    p.style.background = cols[i]; p.style.color = 'var(--midnight)'; p.style.zIndex = 5;
+    const anim = p.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: 'translate(0,-10px) scale(1.25)', offset: .3 }, { transform: `translate(${b.left - a.left + 40}px, ${b.top - a.top + 8}px) scale(1)`, opacity: .9 }], { duration: REDUCED ? 1 : 750, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' });
+    anim.onfinish = () => { anim.cancel(); p.style.display = 'none'; row.style.opacity = 1; if (!REDUCED) row.animate([{ transform: 'scale(.9)' }, { transform: 'scale(1)' }], { duration: 400, easing: 'cubic-bezier(.34,1.56,.64,1)' }); burstAt(row, el); };
+  };
   c.t(() => {
+    pills.forEach(p => { if (!top3.includes(p.textContent)) { if (p._float) p._float.cancel(); p.animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: .15, filter: 'blur(8px)' }], { duration: 800, fill: 'forwards' }); } });
     $('#t', el).style.opacity = 1;
-    $('#list', el).innerHTML = genres.slice(0, 3).map((g, i) => `<div class="rise" style="--d:${(.2 + i * .35).toFixed(2)}s;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r-md);background:var(--track)"><b style="font:800 calc(var(--u)*30)/1 var(--font-display);color:${cols[i]}">${i + 1}</b><span style="font:800 calc(var(--u)*18)/1.1 var(--font-display)">${g}</span></div>`).join('');
-  }, 3300);
-}, { hint: 5200 });
+  }, 2600);
+  top3.forEach((_, i) => c.t(() => pluck(i), 3200 + i * 900));
+  c.onKill(() => pills.forEach(p => p._float && p._float.cancel()));
+}, { hint: 6400 });
 
 S(7, 'lake', (el, c) => {
   const U = window.US_MAP;
@@ -748,17 +769,21 @@ S(8, 'pink', (el, c) => {
     el.innerHTML = `<p class="eyebrow rise">Higher or lower? Round ${r + 1} of 2</p><p class="h sm rise" style="--d:.1s">Did ${b.n} score higher or lower than ${a.n}?</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:calc(var(--u)*18)">
         <div class="rise" style="--d:.3s;aspect-ratio:3/4;position:relative">${face(a, { attr: 'style="width:100%;height:100%"' })}<span class="chip" style="position:absolute;top:10px;left:10px;background:var(--lime);color:var(--midnight);font:800 calc(var(--u)*22)/1 var(--font-display)">${a.r}</span></div>
-        <div class="flipcard rise" style="--d:.45s;aspect-ratio:3/4"><div class="in"><div class="bk" style="transform:none">?</div><div class="fr" style="transform:rotateY(180deg)">${face(b, { attr: 'style="width:100%;height:100%"' })}<span class="chip" style="position:absolute;top:10px;left:10px;background:var(--lime);color:var(--midnight);font:800 calc(var(--u)*22)/1 var(--font-display)">${b.r}</span></div></div></div>
+        <div class="bcard rise" style="--d:.45s;aspect-ratio:3/4;position:relative">${face(b, { attr: 'style="width:100%;height:100%"' })}<span class="chip bscore" style="position:absolute;top:10px;left:10px;background:var(--cream);color:var(--midnight);font:800 calc(var(--u)*22)/1 var(--font-display);min-width:2.4em;justify-content:center">?</span></div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:calc(var(--u)*16)" data-ui id="hl"><button class="opt rise" style="--d:.6s;justify-content:center" data-a="higher">▲ Higher</button><button class="opt rise" style="--d:.7s;justify-content:center" data-a="lower">▼ Lower</button></div>
       <p class="lead center" id="out" style="min-height:1.4em"></p>`;
     $('#hl', el).addEventListener('click', e => {
       const btn = e.target.closest('button'); if (!btn || btn.dataset.done) return;
       $$('#hl button', el).forEach(x => x.dataset.done = 1);
-      $('.flipcard', el).classList.add('flipped');
+      const sc = $('.bscore', el);
+      sc.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(90deg)' }], { duration: 250, fill: 'forwards' }).onfinish = () => {
+        sc.textContent = b.r; sc.style.background = 'var(--lime)';
+        sc.animate([{ transform: 'rotateY(90deg) scale(1.3)' }, { transform: 'rotateY(0) scale(1)' }], { duration: 450, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'forwards' });
+      };
       const ok = btn.dataset.a === ans;
       btn.classList.add(ok ? 'right' : 'wrong');
-      c.t(() => { $('#out', el).textContent = ok ? `Yes! ${b.n}: ${b.r}.` : `Nope. ${b.n}: ${b.r}.`; if (ok) burstAt($('.flipcard', el), el); else shake($('.flipcard', el)); }, 700);
+      c.t(() => { $('#out', el).textContent = ok ? `Yes! ${b.n}: ${b.r}.` : `Nope. ${b.n}: ${b.r}.`; if (ok) burstAt($('.bcard', el), el); else shake($('.bcard', el)); }, 700);
       c.t(() => { if (++r < rounds.length) draw(); else c.done(); }, 2200);
     });
   };
