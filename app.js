@@ -419,9 +419,8 @@ S(4, 'pink', el => {
         <span class="chip" style="position:absolute;top:8px;left:8px;background:var(--lime);color:var(--midnight);font:800 calc(var(--u)*18)/1 var(--font-display)">${score}</span></div>
       <div>${lines}</div></div>`;
   el.innerHTML = `<p class="eyebrow rise">You even went international</p><p class="h md rise" style="--d:.1s;margin-bottom:calc(var(--u)*14)">The internationals</p>
-    ${row(M.conor, 'Dublin, Ireland', '8.7', `<p class="small" style="margin:0;opacity:1">You landed in Dublin at 8am and stayed out with him until midnight. A doctor from Kildare, and the year's only first-date kiss.</p>`, 0)}
-    ${row(M.moritz, 'Germany', '8.4', `<p class="small" style="margin:0;opacity:1">In your words:</p><p style="margin:4px 0 0;font:800 calc(var(--u)*16)/1.2 var(--font-display)">Poor cook.<br>Bad kisser.<br>Can't speak English.</p>`, 1)}
-    <p class="lead rise" style="--d:2.6s;font-weight:700">We're all left wondering how he still earned an 8.4.</p>`;
+    ${row(M.conor, 'Dublin, Ireland', '8.7', `<p class="small" style="margin:0;opacity:1">You landed in Dublin at 8am and stayed out with him until midnight. A doctor from Kildare, and the year's only first-date kiss.</p><p class="rise" style="--d:1.4s;margin:6px 0 0;font:800 calc(var(--u)*14)/1.25 var(--font-display);color:var(--midnight);background:var(--heart);padding:5px 8px;border-radius:8px;box-shadow:0 0 24px rgba(255,45,111,.5)">And wait, why did you ghost this man again??</p>`, 0)}
+    ${row(M.moritz, 'Germany', '8.4', `<p class="small" style="margin:0;opacity:1">In your words:</p><p style="margin:4px 0 0;font:800 calc(var(--u)*16)/1.2 var(--font-display)">Poor cook.<br>Bad kisser.<br>Can't speak English.</p><p class="rise" style="--d:2.4s;margin:6px 0 0;font:800 calc(var(--u)*14)/1.25 var(--font-display);color:var(--midnight);background:var(--heart);padding:5px 8px;border-radius:8px;box-shadow:0 0 24px rgba(255,45,111,.5)">We're all left wondering how he still earned an 8.4.</p>`, 1)}`;
 }, { hint: 3600 });
 
 function globeSlide(el, c) {
