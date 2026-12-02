@@ -412,6 +412,18 @@ S(4, 'lake', el => {
     <p class="lead rise" style="--d:2.3s">At this point Kerryman should name a barstool after you.</p>`;
 }, { hint: 3200 });
 
+S(4, 'pink', el => {
+  const row = (m, place, score, lines, i) => `
+    <div class="rise" style="--d:${(.4 + i * .9).toFixed(1)}s;display:grid;grid-template-columns:38% 1fr;gap:12px;align-items:center;padding:10px;border-radius:var(--r-md);background:var(--track);margin-top:${i ? 12 : 0}px">
+      <div style="aspect-ratio:3/4;position:relative">${face(m, { attr: 'style="width:100%;height:100%;border-radius:12px"', sub: place })}
+        <span class="chip" style="position:absolute;top:8px;left:8px;background:var(--lime);color:var(--midnight);font:800 calc(var(--u)*18)/1 var(--font-display)">${score}</span></div>
+      <div>${lines}</div></div>`;
+  el.innerHTML = `<p class="eyebrow rise">You even went international</p><p class="h md rise" style="--d:.1s;margin-bottom:calc(var(--u)*14)">The internationals</p>
+    ${row(M.conor, 'Dublin, Ireland', '8.7', `<p class="small" style="margin:0;opacity:1">You landed in Dublin at 8am and stayed out with him until midnight. A doctor from Kildare, and the year's only first-date kiss.</p>`, 0)}
+    ${row(M.moritz, 'Germany', '8.4', `<p class="small" style="margin:0;opacity:1">In your words:</p><p style="margin:4px 0 0;font:800 calc(var(--u)*16)/1.2 var(--font-display)">Poor cook.<br>Bad kisser.<br>Can't speak English.</p>`, 1)}
+    <p class="lead rise" style="--d:2.6s;font-weight:700">We're all left wondering how he still earned an 8.4.</p>`;
+}, { hint: 3600 });
+
 function globeSlide(el, c) {
   c.gate();
   const size = Math.min(W() - 40, 360);
