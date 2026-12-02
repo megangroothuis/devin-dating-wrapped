@@ -187,7 +187,10 @@ S(1, 'afterdark', (el, c) => {
     ], { duration: 900, delay: i * 90, easing: 'cubic-bezier(.2,.9,.25,1.1)', fill: 'backwards' });
   });
   const top = cards[cards.length - 1];
-  let sx = null, dx = 0, flung = false;
+  let sx = null, sy = null, dx = 0, flung = false, pid = null;
+  el.style.touchAction = 'none';
+  el.style.userSelect = 'none';
+  el.setAttribute('data-ui', '');
   const fling = () => {
     if (flung) return; flung = true;
     cards.forEach((cd, i) => {
@@ -198,17 +201,28 @@ S(1, 'afterdark', (el, c) => {
     burst(el, W() / 2, el.clientHeight * .42, 26);
     c.t(() => c.next(), 1000);
   };
-  stack.addEventListener('pointerdown', e => { sx = e.clientX; dx = 0; stack.setPointerCapture(e.pointerId); });
-  stack.addEventListener('pointermove', e => {
-    if (sx == null || flung) return;
+  const end = () => {
+    if (sx == null) return;
+    sx = null; pid = null;
+    if (Math.abs(dx) > 40 || Math.abs(dx) < 8) fling();
+    else { const r = rest[rest.length - 1]; top.style.transition = 'transform .3s'; top.style.transform = `translate(${r.x}px,${r.y}px) rotate(${r.r}deg)`; }
+  };
+  el.addEventListener('pointerdown', e => {
+    if (flung || e.target.closest('#bar')) return;
+    sx = e.clientX; sy = e.clientY; dx = 0; pid = e.pointerId;
+    top.getAnimations().forEach(a => a.finish());
+    top.style.transition = 'none';
+    try { el.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  el.addEventListener('pointermove', e => {
+    if (sx == null || flung || e.pointerId !== pid) return;
     dx = e.clientX - sx;
-    top.style.transform = `translate(${dx}px, 0) rotate(${dx / 12}deg)`;
+    top.style.transform = `translate(${dx}px, ${(e.clientY - sy) * .3}px) rotate(${dx / 12}deg)`;
+    if (Math.abs(dx) > 110) end();
   });
-  stack.addEventListener('pointerup', () => {
-    if (sx == null) return; sx = null;
-    if (dx > 60 || Math.abs(dx) < 8) fling();
-    else { const r = rest[rest.length - 1]; top.style.transform = `translate(${r.x}px,${r.y}px) rotate(${r.r}deg)`; }
-  });
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+  el.addEventListener('lostpointercapture', end);
 }, { auto: true });
 
 S(1, 'afterdark', el => {
