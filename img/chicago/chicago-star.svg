@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="g" cx="45%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#ff9bd2"/>
+      <stop offset="0.45" stop-color="#ff2d6f"/>
+      <stop offset="1" stop-color="#e4002b"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+    <polygon id="star" points="200,50 237.5,135.05 329.9,125 275,200 329.9,275 237.5,264.95 200,350 162.5,264.95 70.1,275 125,200 70.1,125 162.5,135.05"/>
+  </defs>
+  <use href="#star" fill="#ff2d6f" opacity="0.8" filter="url(#glow)"/>
+  <use href="#star" fill="url(#g)" filter="url(#soft)"/>
+</svg>

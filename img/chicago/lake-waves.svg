@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300">
+  <defs>
+    <filter id="soft" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <g filter="url(#soft)">
+    <path d="M0 110 C 100 70, 200 150, 300 110 S 500 70, 600 110 S 750 150, 800 110 L800 300 L0 300 Z" fill="#41b6e6"/>
+    <path d="M0 160 C 100 120, 200 200, 300 160 S 500 120, 600 160 S 750 200, 800 160 L800 300 L0 300 Z" fill="#1fbf8f"/>
+    <path d="M0 210 C 100 170, 200 250, 300 210 S 500 170, 600 210 S 750 250, 800 210 L800 300 L0 300 Z" fill="#7a3cff"/>
+    <path d="M0 255 C 100 225, 200 285, 300 255 S 500 225, 600 255 S 750 285, 800 255 L800 300 L0 300 Z" fill="#c6f432" opacity="0.85"/>
+  </g>
+</svg>
