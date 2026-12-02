@@ -2,7 +2,7 @@
    Everything here comes from Devin's "Date Data" sheet (2026 Dates tab).
    To swap a photo, set `p` to a file in img/men/ (e.g. 'img/men/carl.jpg'). `p: null` shows a monogram. */
 window.MEN = [
-  { k:'carter',  n:'Carter',  p:null,                       d:'2026-02-03', w:'Storyville',            hs:`6'0"`, h:72, r:8.0, nd:3, from:'Vancouver/Portland', mw:false },
+  { k:'carter',  n:'Carter',  p:'img/men/carter.jpg',                       d:'2026-02-03', w:'Storyville',            hs:`6'0"`, h:72, r:8.0, nd:3, from:'Vancouver/Portland', mw:false },
   { k:'jarred',  n:'Jarred',  p:'img/men/jarred.jpg',       d:'2026-02-10', w:'Bellevue',              hs:`6'0"`, h:72, r:8.3, nd:2, from:'Milwaukee, WI',      mw:true  },
   { k:'mitch',   n:'Mitch',   p:'img/men/mitch.jpg',        d:'2026-02-17', w:'Kerryman',              hs:`5'11"`,h:71, r:6.4, nd:1, from:'Minneapolis, MN',    mw:true  },
   { k:'matt1',   n:'Matt',    tag:'#1', p:'img/men/matt-osu.jpg', d:'2026-02-20', w:'Point & Feather',  hs:`6'0"`, h:72, r:5.2, nd:1, from:'Ohio',               mw:true  },
