@@ -854,16 +854,6 @@ S(8, 'afterdark', (el, c) => {
   }, { photo: true, any: true });
 }, { auto: true });
 
-S(8, 'heat', el => {
-  el.innerHTML = `<p class="eyebrow rise">Does height buy points?</p><p class="h xl rise" style="--d:.15s">Barely.</p>
-    <div style="display:flex;gap:18px;align-items:flex-end;height:calc(var(--u)*250);margin-top:calc(var(--u)*20)">
-      ${[['The 6\'5" guys', 7.0, 'var(--midnight)', 'var(--cream)'], ['Under 6\'', 5.8, 'var(--track)', 'inherit']].map(([l, v, bg, fg], i) => `
-      <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%">
-        <b class="rise" style="--d:${1 + i * .2}s;font:800 calc(var(--u)*40)/1 var(--font-display);margin-bottom:6px">${v.toFixed(1)}</b>
-        <div style="height:${v * 10}%;border-radius:16px 16px 4px 4px;background:${bg};color:${fg};transform-origin:bottom;animation:growy 1.2s var(--spring) ${.6 + i * .25}s both;padding:10px;font:700 calc(var(--u)*14)/1.2 var(--font-sans)">${l}</div></div>`).join('')}
-    </div><style>@keyframes growy{from{transform:scaleY(0)}}</style>`;
-}, { hint: 2600 });
-
 S(8, 'heat', el => { el.innerHTML = `<p class="h md">${words('High scores, low scores.', .2, .1)}</p><p class="h md mt">${words('But every story ends somehow.', 1, .1)}</p>`; });
 
 /* =================================================================
