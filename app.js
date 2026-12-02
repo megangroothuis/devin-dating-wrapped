@@ -826,7 +826,7 @@ S(8, 'afterdark', (el, c) => {
       bs[2].classList.remove('wrong');
       const s = document.createElement('span'); s.className = 'chip slam'; s.style.cssText = 'position:absolute;top:8px;left:8px;background:var(--heart);color:var(--midnight);font:800 18px/1 var(--font-display)'; s.textContent = '8.6'; bs[2].appendChild(s);
       bs[2].animate([{ transform: 'translateY(30px)' }, { transform: 'translateY(0)' }], { duration: 600, easing: 'cubic-bezier(.34,1.56,.64,1)' });
-      $('#o3', el).innerHTML = `<span class="rise"><b>Brent, 8.6.</b> And the one who's still around.</span>`;
+      $('#o3', el).innerHTML = `<span class="rise"><b>Brent, 8.6.</b> And the one who's still around, scoring more points with every date.</span>`;
       c.done(500);
     }, 3000);
   }, { photo: true, any: true });
