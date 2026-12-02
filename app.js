@@ -2,11 +2,10 @@
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const app = $('#app'), stage = $('#stage'), bigword = $('#bigword'), wipe = $('#wipe'), hint = $('#hint'), progress = $('#progress');
+const app = $('#app'), stage = $('#stage'), wipe = $('#wipe'), hint = $('#hint'), progress = $('#progress');
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MEN = window.MEN, M = window.M;
 const PAL_C1 = { heat: '#ff2d6f', lake: '#1fbf8f', afterdark: '#7a3cff', pink: '#ff2d6f', fire: '#e4002b' };
-const ACT_WORDS = ['', '2026', '31', 'ROSTER', 'WHERE', 'WHEN', 'HINGE', 'TASTE', '6.6', 'EXITS', 'BRENT'];
 
 /* ---------- helpers ---------- */
 const W = () => app.clientWidth;
@@ -97,11 +96,6 @@ function makeCtx() {
 }
 function setPal(p) { document.body.className = 'p-' + p; }
 function showHint(on) { hint.classList.toggle('show', on); }
-function setWord(s) {
-  const w = s.word ?? ACT_WORDS[s.act];
-  bigword.classList.add('out');
-  requestAnimationFrame(() => requestAnimationFrame(() => { bigword.textContent = w; bigword.classList.remove('out'); }));
-}
 function buildProgress() {
   progress.innerHTML = Array.from({ length: 10 }, () => '<span><i></i></span>').join('');
 }
@@ -135,7 +129,6 @@ function go(n, dir = 1) {
     try { s.fn(el, ctx); } catch (err) { console.error(err); }
     if (!ctx.gated && !s.auto) ctx.t(() => { if (!ctx.gated) showHint(true); }, s.hint ?? 1800);
     updateProgress();
-    if (actChange || s.word) setWord(s);
     busy = false;
   };
   if (actChange && old && dir > 0 && !REDUCED) {
