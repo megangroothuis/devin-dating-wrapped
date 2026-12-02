@@ -320,7 +320,7 @@ S(3, 'pink', el => {
     <p class="lead rise" style="--d:.8s">We know you wanted the other kind of high. We'll get to that later.</p>
     <div style="position:absolute;left:0;right:0;bottom:0;height:52%;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:0 18px">${tall.map((m, i) =>
       `<div class="tallg" style="flex:1;height:100%;position:relative;transform:translateY(105%);animation:rise-up 1.1s var(--spring) ${1.8 + i * .3}s forwards">
-        ${face(m, { attr: 'style="width:100%;height:100%;border-radius:18px 18px 0 0"', sub: m.from })}
+        ${face(m, { attr: 'style="width:100%;height:100%;border-radius:18px 18px 0 0"', sub: m.note || m.from })}
         <span class="chip" style="position:absolute;top:10px;left:50%;translate:-50% 0;background:var(--lime);color:var(--midnight);font-weight:800;font-size:calc(var(--u)*15)">6'5"</span></div>`).join('')}</div>
     <style>@keyframes rise-up{to{transform:none}}</style>`;
 }, { hint: 3400 });
